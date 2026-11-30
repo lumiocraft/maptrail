@@ -1,0 +1,25 @@
+{
+  "name": "sitemap-audit",
+  "version": "0.1.0",
+  "description": "Check a sitemap.xml: broken URLs, redirects, duplicates, invalid dates and size limits.",
+  "type": "module",
+  "bin": {
+    "sitemap-audit": "bin/sitemap-audit.js"
+  },
+  "main": "src/audit.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/parse.test.js test/audit.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["sitemap", "seo", "crawler", "cli", "xml"],
+  "license": "MIT",
+  "author": "Lumio"
+}
