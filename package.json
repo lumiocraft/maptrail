@@ -19,7 +19,21 @@
   "engines": {
     "node": ">=18"
   },
-  "keywords": ["sitemap", "seo", "crawler", "cli", "xml"],
+  "keywords": [
+    "sitemap",
+    "seo",
+    "crawler",
+    "cli",
+    "xml"
+  ],
   "license": "MIT",
-  "author": "Lumio"
+  "author": "Lumio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/botyoiu852/lumio-sitemap-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/botyoiu852/lumio-sitemap-audit/issues"
+  },
+  "homepage": "https://github.com/botyoiu852/lumio-sitemap-audit#readme"
 }
