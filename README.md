@@ -6,6 +6,11 @@ A sitemap is a promise to search engines about which pages exist and when they c
 
 Real run against a production sitemap:
 
+![sitemap-audit checking nodejs.org: 1679 URLs in the sitemap, robots.txt found, 9 metadata problems, 1 broken link](docs/terminal.png)
+
+The screenshot is a real run capped at 120 URLs to keep it readable; the console block below is the same audit over all 1679.
+
+
 ```console
 $ sitemap-audit https://nodejs.org/sitemap.xml
 sitemap-audit 0.1.0
