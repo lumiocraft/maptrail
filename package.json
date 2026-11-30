@@ -31,10 +31,10 @@
   "author": "Lumio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/botyoiu852/lumio-sitemap-audit.git"
+    "url": "git+https://github.com/lumiocraft/lumio-sitemap-audit.git"
   },
   "bugs": {
-    "url": "https://github.com/botyoiu852/lumio-sitemap-audit/issues"
+    "url": "https://github.com/lumiocraft/lumio-sitemap-audit/issues"
   },
-  "homepage": "https://github.com/botyoiu852/lumio-sitemap-audit#readme"
+  "homepage": "https://github.com/lumiocraft/lumio-sitemap-audit#readme"
 }
