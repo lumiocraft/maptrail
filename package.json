@@ -1,7 +1,7 @@
 {
   "name": "sitemap-audit",
   "version": "0.1.0",
-  "description": "Check a sitemap.xml: broken URLs, redirects, duplicates, invalid dates and size limits.",
+  "description": "One-command site health check: sitemap.xml validation, robots.txt rules and broken links in a single report.",
   "type": "module",
   "bin": {
     "sitemap-audit": "bin/sitemap-audit.js"
@@ -14,13 +14,14 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/parse.test.js test/audit.test.js test/cli.test.js"
+    "test": "node --test test/parse.test.js test/robots.test.js test/audit.test.js test/cli.test.js"
   },
   "engines": {
     "node": ">=18"
   },
   "keywords": [
     "sitemap",
+    "robots.txt",
     "seo",
     "crawler",
     "cli",

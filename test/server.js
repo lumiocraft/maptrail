@@ -22,6 +22,14 @@ export const SITEMAP_NEWS = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc><![CDATA[{base}/news?a=1&amp;b=2]]></loc></url>
 </urlset>`;
 
+export const ROBOTS = `User-agent: *
+Disallow: /gone
+Disallow: /news
+Allow: /news/open
+Sitemap: {base}/sitemap.xml
+Sitemap: {base}/sitemap-extra.xml
+`;
+
 export async function startServer() {
   let base = "";
   const server = http.createServer((request, response) => {
@@ -30,6 +38,7 @@ export async function startServer() {
       response.writeHead(status, { "content-type": type });
       response.end(body);
     };
+    if (url === "/robots.txt") return send(200, ROBOTS.replaceAll("{base}", base), "text/plain");
     if (url === "/sitemap.xml") return send(200, SITEMAP_INDEX.replaceAll("{base}", base));
     if (url === "/sitemap-pages.xml") return send(200, SITEMAP_PAGES.replaceAll("{base}", base));
     if (url === "/sitemap-news.xml") return send(200, SITEMAP_NEWS.replaceAll("{base}", base));

@@ -27,6 +27,29 @@ test("follows a sitemap index and checks every URL", async () => {
   assert.ok(result.problems.some((problem) => problem.kind === "invalid lastmod"));
 });
 
+test("reads robots.txt and reports what it blocks", async () => {
+  const result = await audit(`${server.url}/sitemap.xml`);
+  assert.equal(result.robots.found, true);
+  assert.equal(result.robots.sitemaps.length, 2);
+  assert.ok(result.robots.disallowed.some((url) => url.endsWith("/gone")));
+  assert.ok(!result.robots.disallowed.some((url) => url.endsWith("/news/open")));
+  assert.ok(result.problems.some((problem) => problem.kind === "robots sitemap"));
+  assert.ok(result.problems.some((problem) => problem.kind === "disallowed URL"));
+});
+
+test("--no-robots skips the robots.txt request", async () => {
+  const result = await audit(`${server.url}/sitemap.xml`, { robots: false, check: false });
+  assert.equal(result.robots.found, false);
+  assert.ok(!result.problems.some((problem) => problem.kind.startsWith("robots")));
+});
+
+test("--max-urls truncates the check without claiming an oversized sitemap", async () => {
+  const result = await audit(`${server.url}/sitemap.xml`, { maxUrls: 2 });
+  assert.equal(result.checked, 2);
+  assert.equal(result.truncated, true);
+  assert.ok(!result.problems.some((problem) => problem.kind === "over URL limit"));
+});
+
 test("--no-check skips the URL requests", async () => {
   const result = await audit(`${server.url}/sitemap.xml`, { check: false });
   assert.equal(result.checked, 0);

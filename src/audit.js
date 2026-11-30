@@ -2,8 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { parseSitemap, validateEntries } from "./parse.js";
+import { isDisallowed, originOf, parseRobots } from "./robots.js";
 
 const MAX_URLS = 50000;
+const PROTOCOL_URL_LIMIT = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_SITEMAPS = 20;
 
@@ -115,8 +117,35 @@ export async function audit(source, options = {}) {
     }
   }
 
-  if (urls.length > maxUrls) {
+  if (urls.length > PROTOCOL_URL_LIMIT) {
     problems.push({ kind: "over URL limit", detail: `${urls.length} URLs, the sitemap protocol allows 50000 per file` });
+  }
+
+  let robots = { found: false, status: 0, sitemaps: [], disallowed: [] };
+  const origin = originOf(source);
+  if (origin && options.robots !== false) {
+    const response = await fetchText(`${origin}/robots.txt`, timeoutMs);
+    if (response.status === 200) {
+      const parsed = parseRobots(response.text);
+      const audited = new Set(files.map((file) => file.url));
+      robots = { found: true, status: 200, sitemaps: parsed.sitemaps, disallowed: [] };
+      for (const declared of parsed.sitemaps) {
+        if (!audited.has(declared)) {
+          problems.push({ kind: "robots sitemap", detail: `${declared} is declared in robots.txt but was not audited` });
+        }
+      }
+      for (const entry of urls) {
+        if (isDisallowed(entry.url, parsed.rules)) robots.disallowed.push(entry.url);
+      }
+      if (robots.disallowed.length) {
+        problems.push({
+          kind: "disallowed URL",
+          detail: `${robots.disallowed.length} sitemap URL${robots.disallowed.length === 1 ? " is" : "s are"} blocked by robots.txt, first: ${robots.disallowed[0]}`,
+        });
+      }
+    } else {
+      problems.push({ kind: "robots missing", detail: `${origin}/robots.txt answered ${response.status || "no response"}` });
+    }
   }
 
   const checked = options.check === false ? [] : urls.slice(0, maxUrls);
@@ -143,9 +172,11 @@ export async function audit(source, options = {}) {
     files: files.map((file) => ({ url: file.url, status: file.status, entries: file.entries.length, bytes: file.bytes, error: file.error || "" })),
     urlCount: urls.length,
     checked: results.length,
+    truncated: results.length < urls.length,
     broken,
     redirects,
     duplicates,
     problems,
+    robots,
   };
 }

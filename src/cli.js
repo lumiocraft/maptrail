@@ -5,7 +5,7 @@ const VERSION = "0.1.0";
 
 const HELP = `sitemap-audit ${VERSION}
 
-Check a sitemap.xml: broken URLs, redirects, duplicates, invalid dates and size limits.
+One-command site health check: sitemap.xml, robots.txt and broken links in one report.
 
 Usage
   sitemap-audit <url or file> [options]
@@ -16,11 +16,14 @@ Options
   --concurrency <n>   parallel requests when checking URLs (default 6)
   --timeout <ms>      per request timeout (default 15000)
   --no-check          only validate the sitemap, do not request each URL
+  --no-robots         skip the robots.txt request
   --fail-on <level>   broken or any: exit 1 when that is found
   --version           print the version
   --help              print this text
 
-Sitemap index files are followed and their child sitemaps merged.
+Sitemap index files are followed and their child sitemaps merged. When the
+source is a URL, robots.txt is read too: sitemaps it declares but the audit
+never saw, and sitemap URLs its rules block, are both reported.
 
 Exit codes
   0 no findings, 1 findings that match --fail-on, 2 the sitemap could not be read
@@ -36,6 +39,7 @@ function parseArgs(argv) {
     };
     if (arg === "--json") options.json = true;
     else if (arg === "--no-check") options.check = false;
+    else if (arg === "--no-robots") options.robots = false;
     else if (arg === "--max-urls") options.maxUrls = Number(next());
     else if (arg === "--concurrency") options.concurrency = Number(next());
     else if (arg === "--timeout") options.timeoutMs = Number(next());

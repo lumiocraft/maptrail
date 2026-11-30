@@ -3,8 +3,21 @@ export function renderReport(result) {
   lines.push("sitemap-audit 0.1.0");
   lines.push(`source   ${result.source}`);
   const fileWord = result.files.length === 1 ? "file" : "files";
-  lines.push(`files    ${result.files.length} ${fileWord} · ${result.urlCount} URLs · ${result.checked} checked`);
+  const checkedNote = result.truncated ? `${result.checked} of ${result.urlCount} checked (--max-urls)` : `${result.checked} checked`;
+  lines.push(`files    ${result.files.length} ${fileWord} · ${result.urlCount} URLs · ${checkedNote}`);
   lines.push("");
+
+  if (result.robots) {
+    const robots = result.robots;
+    if (robots.found) {
+      const declared = robots.sitemaps.length ? `${robots.sitemaps.length} sitemap${robots.sitemaps.length === 1 ? "" : "s"} declared` : "no sitemaps declared";
+      const blocked = robots.disallowed.length ? `${robots.disallowed.length} blocked URL${robots.disallowed.length === 1 ? "" : "s"}` : "nothing blocked";
+      lines.push(`robots   found · ${declared} · ${blocked}`);
+    } else {
+      lines.push("robots   not found");
+    }
+    lines.push("");
+  }
 
   const counts = new Map();
   for (const entry of result.broken) {
