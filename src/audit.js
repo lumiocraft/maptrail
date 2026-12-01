@@ -16,7 +16,7 @@ async function fetchText(url, timeoutMs) {
     const response = await fetch(url, {
       redirect: "follow",
       signal: controller.signal,
-      headers: { "user-agent": "maptrail/0.1 (+https://github.com/lumiocraft/lumio-maptrail)" },
+      headers: { "user-agent": "maptrail/0.1 (+https://github.com/lumiocraft/maptrail)" },
     });
     const text = await response.text();
     return { status: response.status, text, finalUrl: response.url || url, bytes: Buffer.byteLength(text) };
@@ -32,7 +32,7 @@ async function fetchStatus(url, timeoutMs) {
     const response = await fetch(url, {
       redirect: "manual",
       signal: controller.signal,
-      headers: { "user-agent": "maptrail/0.1 (+https://github.com/lumiocraft/lumio-maptrail)" },
+      headers: { "user-agent": "maptrail/0.1 (+https://github.com/lumiocraft/maptrail)" },
     });
     return { status: response.status, location: response.headers.get("location") || "" };
   } catch (error) {

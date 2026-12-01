@@ -31,10 +31,10 @@
   "author": "Lumio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumiocraft/lumio-maptrail.git"
+    "url": "git+https://github.com/lumiocraft/maptrail.git"
   },
   "bugs": {
-    "url": "https://github.com/lumiocraft/lumio-maptrail/issues"
+    "url": "https://github.com/lumiocraft/maptrail/issues"
   },
-  "homepage": "https://github.com/lumiocraft/lumio-maptrail#readme"
+  "homepage": "https://github.com/lumiocraft/maptrail#readme"
 }
