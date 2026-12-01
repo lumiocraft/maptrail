@@ -1,6 +1,6 @@
 export function renderReport(result) {
   const lines = [];
-  lines.push("sitemap-audit 0.1.0");
+  lines.push("waymark 0.1.0");
   lines.push(`source   ${result.source}`);
   const fileWord = result.files.length === 1 ? "file" : "files";
   const checkedNote = result.truncated ? `${result.checked} of ${result.urlCount} checked (--max-urls)` : `${result.checked} checked`;

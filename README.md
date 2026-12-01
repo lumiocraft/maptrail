@@ -1,4 +1,4 @@
-# sitemap-audit
+# waymark
 
 One command, one report: is your `sitemap.xml` telling the truth, does `robots.txt` agree with it, and do the URLs in it still exist?
 
@@ -6,14 +6,14 @@ A sitemap is a promise to search engines about which pages exist and when they c
 
 Real run against a production sitemap:
 
-![sitemap-audit checking nodejs.org: 1679 URLs in the sitemap, robots.txt found, 9 metadata problems, 1 broken link](docs/terminal.png)
+![waymark checking nodejs.org: 1679 URLs in the sitemap, robots.txt found, 9 metadata problems, 1 broken link](docs/terminal.png)
 
 The screenshot is a real run capped at 120 URLs to keep it readable; the console block below is the same audit over all 1679.
 
 
 ```console
-$ sitemap-audit https://nodejs.org/sitemap.xml
-sitemap-audit 0.1.0
+$ waymark https://nodejs.org/sitemap.xml
+waymark 0.1.0
 source   https://nodejs.org/sitemap.xml
 files    1 file · 1679 URLs · 1679 checked
 
@@ -44,13 +44,13 @@ Found 829 broken, 8 redirects, 9 metadata problems.
 ## Install
 
 ```console
-$ npm install --global sitemap-audit
+$ npm install --global waymark
 ```
 
 or without installing:
 
 ```console
-$ npx sitemap-audit https://example.com/sitemap.xml
+$ npx waymark https://example.com/sitemap.xml
 ```
 
 Node 18 or newer. No dependencies.
@@ -58,7 +58,7 @@ Node 18 or newer. No dependencies.
 ## Usage
 
 ```console
-sitemap-audit <url or file> [--json] [--max-urls 50000] [--concurrency 6]
+waymark <url or file> [--json] [--max-urls 50000] [--concurrency 6]
                              [--timeout 15000] [--no-check] [--no-robots]
                              [--fail-on broken|any]
 ```
@@ -78,7 +78,7 @@ Exit codes: `0` no findings, `1` findings that match `--fail-on`, `2` the sitema
 A local file works too, which is what you want in a build step before deploying:
 
 ```console
-$ sitemap-audit public/sitemap.xml --no-check --fail-on any
+$ waymark public/sitemap.xml --no-check --fail-on any
 ```
 
 ### robots.txt
@@ -97,7 +97,7 @@ A `<sitemapindex>` is followed: each child sitemap is fetched and merged, up to 
 
 ```yaml
 - name: Check the sitemap
-  run: npx sitemap-audit public/sitemap.xml --no-check --fail-on any
+  run: npx waymark public/sitemap.xml --no-check --fail-on any
 ```
 
 `--no-check` is the right gate for a build: it catches duplicates, invalid dates, invalid priorities, relative URLs, foreign origins and size limits without needing the deployed site. Run it again after deploy without `--no-check` to catch 404s and redirects.

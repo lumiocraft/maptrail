@@ -9,7 +9,7 @@ import { startServer } from "./server.js";
 
 const execFileAsync = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
-const binary = path.join(here, "..", "bin", "sitemap-audit.js");
+const binary = path.join(here, "..", "bin", "waymark.js");
 
 let server;
 

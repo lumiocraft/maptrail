@@ -1,10 +1,10 @@
 {
-  "name": "sitemap-audit",
+  "name": "waymark",
   "version": "0.1.0",
   "description": "One-command site health check: sitemap.xml validation, robots.txt rules and broken links in a single report.",
   "type": "module",
   "bin": {
-    "sitemap-audit": "bin/sitemap-audit.js"
+    "waymark": "bin/waymark.js"
   },
   "main": "src/audit.js",
   "files": [
@@ -31,10 +31,10 @@
   "author": "Lumio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumiocraft/lumio-sitemap-audit.git"
+    "url": "git+https://github.com/lumiocraft/lumio-waymark.git"
   },
   "bugs": {
-    "url": "https://github.com/lumiocraft/lumio-sitemap-audit/issues"
+    "url": "https://github.com/lumiocraft/lumio-waymark/issues"
   },
-  "homepage": "https://github.com/lumiocraft/lumio-sitemap-audit#readme"
+  "homepage": "https://github.com/lumiocraft/lumio-waymark#readme"
 }
