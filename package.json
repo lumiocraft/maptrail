@@ -1,10 +1,10 @@
 {
-  "name": "waymark",
+  "name": "maptrail",
   "version": "0.1.0",
   "description": "One-command site health check: sitemap.xml validation, robots.txt rules and broken links in a single report.",
   "type": "module",
   "bin": {
-    "waymark": "bin/waymark.js"
+    "maptrail": "bin/maptrail.js"
   },
   "main": "src/audit.js",
   "files": [
@@ -31,10 +31,10 @@
   "author": "Lumio",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumiocraft/lumio-waymark.git"
+    "url": "git+https://github.com/lumiocraft/lumio-maptrail.git"
   },
   "bugs": {
-    "url": "https://github.com/lumiocraft/lumio-waymark/issues"
+    "url": "https://github.com/lumiocraft/lumio-maptrail/issues"
   },
-  "homepage": "https://github.com/lumiocraft/lumio-waymark#readme"
+  "homepage": "https://github.com/lumiocraft/lumio-maptrail#readme"
 }

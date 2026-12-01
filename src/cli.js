@@ -3,12 +3,12 @@ import { renderReport } from "./report.js";
 
 const VERSION = "0.1.0";
 
-const HELP = `waymark ${VERSION}
+const HELP = `maptrail ${VERSION}
 
 One-command site health check: sitemap.xml, robots.txt and broken links in one report.
 
 Usage
-  waymark <url or file> [options]
+  maptrail <url or file> [options]
 
 Options
   --json              print the result as JSON
@@ -78,11 +78,11 @@ export async function main(argv) {
     return 0;
   }
   if (!options.source) {
-    process.stderr.write("waymark: give a sitemap URL or file\n");
+    process.stderr.write("maptrail: give a sitemap URL or file\n");
     return 2;
   }
   if (options.failOn && !["broken", "any"].includes(options.failOn)) {
-    process.stderr.write("waymark: --fail-on takes broken or any\n");
+    process.stderr.write("maptrail: --fail-on takes broken or any\n");
     return 2;
   }
 
@@ -91,7 +91,7 @@ export async function main(argv) {
   try {
     result = await audit(source, options);
   } catch (error) {
-    process.stderr.write(`waymark: ${error.message}\n`);
+    process.stderr.write(`maptrail: ${error.message}\n`);
     return 2;
   }
 

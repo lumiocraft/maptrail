@@ -20,4 +20,4 @@ jobs:
       - name: Run tests
         run: npm test
       - name: Help output
-        run: node bin/waymark.js --help
+        run: node bin/maptrail.js --help
