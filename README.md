@@ -6,6 +6,20 @@ A sitemap is a promise to search engines about which pages exist and when they c
 
 Real run against a production sitemap:
 
+**1. The input**: a sitemap with a bad date, a duplicate, a 404 and a URL robots.txt forbids
+
+![sitemap.xml with four problems](docs/step1-sitemap.png)
+
+**2. Audit**
+
+![maptrail report listing every problem](docs/step2-run.png)
+
+**3. Fail the build**
+
+![exit code 1 with --fail-on broken](docs/step3-ci.png)
+
+Below: a real run against a production sitemap.
+
 ![maptrail checking nodejs.org: 1679 URLs in the sitemap, robots.txt found, 9 metadata problems, 1 broken link](docs/terminal.png)
 
 The screenshot is a real run capped at 120 URLs to keep it readable; the console block below is the same audit over all 1679.
@@ -44,13 +58,13 @@ Found 829 broken, 8 redirects, 9 metadata problems.
 ## Install
 
 ```console
-$ npm install --global maptrail
+$ npm install --global github:lumiocraft/maptrail
 ```
 
 or without installing:
 
 ```console
-$ npx maptrail https://example.com/sitemap.xml
+$ npx github:lumiocraft/maptrail https://example.com/sitemap.xml
 ```
 
 Node 18 or newer. No dependencies.
@@ -97,7 +111,7 @@ A `<sitemapindex>` is followed: each child sitemap is fetched and merged, up to 
 
 ```yaml
 - name: Check the sitemap
-  run: npx maptrail public/sitemap.xml --no-check --fail-on any
+  run: npx github:lumiocraft/maptrail public/sitemap.xml --no-check --fail-on any
 ```
 
 `--no-check` is the right gate for a build: it catches duplicates, invalid dates, invalid priorities, relative URLs, foreign origins and size limits without needing the deployed site. Run it again after deploy without `--no-check` to catch 404s and redirects.

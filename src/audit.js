@@ -20,6 +20,10 @@ async function fetchText(url, timeoutMs) {
     });
     const text = await response.text();
     return { status: response.status, text, finalUrl: response.url || url, bytes: Buffer.byteLength(text) };
+  } catch (error) {
+    if (error && error.name === "AbortError") throw new Error(`timed out after ${timeoutMs} ms: ${url}`);
+    const cause = error && error.cause && (error.cause.code || error.cause.message);
+    throw new Error(`could not fetch ${url}${cause ? ` (${cause})` : ""}`);
   } finally {
     clearTimeout(timer);
   }
