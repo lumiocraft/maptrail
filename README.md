@@ -55,6 +55,22 @@ Found 829 broken, 8 redirects, 9 metadata problems.
 
 1679 URLs checked in 33 seconds at the default concurrency. The 829 broken entries are real: `/en/blog/release/v92.0` and friends were removed but stayed in the sitemap.
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install --global github:lumiocraft/maptrail
+   ```
+
+2. Check a site's sitemap:
+
+   ```sh
+   maptrail https://example.com/sitemap.xml
+   ```
+
+3. It reports broken entries, duplicates, bad dates, redirects and anything `robots.txt` forbids. Pass the site root instead of the sitemap URL and it finds the sitemap itself.
+
 ## Install
 
 ```console
