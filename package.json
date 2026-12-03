@@ -1,6 +1,6 @@
 {
   "name": "maptrail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One-command site health check: sitemap.xml validation, robots.txt rules and broken links in a single report.",
   "type": "module",
   "bin": {
